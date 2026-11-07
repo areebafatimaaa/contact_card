@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+.gridBg{
+background-color: #f8f5f3;
+opacity: 1;
+background-image:  linear-gradient(#0c07342d 1.000000000000002px, transparent 1.000000000000002px), linear-gradient(to right, #0c07342d 1.000000000000002px, #f8f5f3 1.000000000000002px);
+background-size: 34px 34px;}
