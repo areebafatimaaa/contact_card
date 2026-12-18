@@ -1,8 +1,9 @@
-import { useState } from "react"
+import { useState, useEffect } from "react"
+import { IconArrowRight } from "./Icons"
  
 // ---- single source of truth for the card + clip layout (Lanyard.jsx reads these) ----
-export const CARD_W = 250
-export const CARD_H = 360
+export const CARD_W = 280
+export const CARD_H = 400
 
 export const CLIP_W = 33 // metal clip width
 export const CLIP_H = 50 // metal clip height, from the strap attach point (its top) down to the tip of its tongue
@@ -13,30 +14,54 @@ export const SLOT_CENTER = 16 // distance from the card's top edge to the centre
 // Change any value above and the card (and the strap attach point) moves to match. Don't hard-code SLOT_Y.
 export const SLOT_Y = SLOT_CENTER - CLIP_H // card-local y of the strap attach point (negative = above the card)
 
-function FlipButton({ onClick, label }) {
+function FlipButton({ onClick, label , flipped}) {
   return (
     <button
       type="button"
       data-no-drag
       aria-label={label}
       onClick={onClick}
-      className="absolute bottom-4 right-4 flex size-10 cursor-pointer items-center justify-center rounded-full bg-stone-900/90 text-white shadow-md transition hover:scale-105 hover:bg-stone-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 active:scale-95"
+      className={`absolute bottom-3 ${!flipped? `left-1/2 -translate-x-1/2`:`bottom-4 right-5`} flex items-center gap-1.5
+                cursor-pointer text-[#00007E] transition
+                hover:scale-105 focus-visible:outline-2
+                focus-visible:outline-offset-2
+                focus-visible:outline-indigo-500 active:scale-95`}
     >
-      <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M3 12a9 9 0 0 1 15.5-6.2L21 8" />
-        <path d="M21 3v5h-5" />
-        <path d="M21 12a9 9 0 0 1-15.5 6.2L3 16" />
-        <path d="M3 21v-5h5" />
-      </svg>
+      {!flipped? 
+        <div className="flex flex-col items-center gap-1">
+          <div className="flex h-5.5 items-stretch gap-[2px]">
+            {[2,1,3,1,2,1,4,1,2,3,1,2,1,3,2,1,4,1,2,1,4,1,2,3,1,2,1,3,1,2,1,4,1].map((w,i) => (
+              <span key={i} className="bg-[#00007E]" style={{width: `${w}px`}} />
+            ))}
+          </div>
+          <span className="text-[8px] tracking-[2.5px] text-[#00007E]">
+            tap to see more
+          </span>
+        </div>
+      :
+      <div className="right-4 flex gap-2 items-center">
+        <span className="text-[9.7px] font-mono tracking-[1px] whitespace-nowrap">tap to flip</span>
+        <IconArrowRight className="size-3 shrink-0" />
+      </div>
+      }
+      
     </button>
   )
 }
  
 function Face({ back = false, visible, onFlip, children }) {
+  const [active, setActive] = useState(visible)
+
+  useEffect(() => {
+    if (visible) { setActive(true); return }          // turn on instantly
+    const t = setTimeout(() => setActive(false), 750) // turn off after the flip (700ms) ends
+    return () => clearTimeout(t)
+  }, [visible])
+
   return (
     <div
       aria-hidden={!visible}
-      className="absolute inset-0 overflow-hidden rounded-2xl bg-[#FAF7F7] ring-1 ring-black/10 [backface-visibility:hidden]"
+      className="absolute inset-0 overflow-hidden rounded-2xl bg-[#FCFCFC] ring-1 ring-black/10 [backface-visibility:hidden]"
       style={back ? { transform: "rotateY(180deg)" } : undefined}
     >
       {/* punched slot the clip's tongue goes through */}
@@ -44,10 +69,10 @@ function Face({ back = false, visible, onFlip, children }) {
         className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-stone-300 shadow-[inset_0_2px_3px_rgba(0,0,0,0.35)]"
         style={{ top: SLOT_CENTER, width: SLOT_W, height: SLOT_H }}
       />
-      <div className="h-full w-full p-8" style={{ paddingTop: SLOT_CENTER + SLOT_H / 2 + 20 }}>
+      <div data-active={String(active)} className="h-full w-full p-7" style={{ paddingTop: SLOT_CENTER + SLOT_H / 2 + 10 }}>
         {children}
       </div>
-      <FlipButton onClick={onFlip} label={back ? "Show front of card" : "Show back of card"} />
+      <FlipButton onClick={onFlip} label={back ? "Show front of card" : "Show back of card"} flipped={back}/>
     </div>
   )
 }

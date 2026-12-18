@@ -5,3 +5,33 @@ background-color: #f8f5f3;
 opacity: 1;
 background-image:  linear-gradient(#0c07342d 1.000000000000002px, transparent 1.000000000000002px), linear-gradient(to right, #0c07342d 1.000000000000002px, #f8f5f3 1.000000000000002px);
 background-size: 34px 34px;}
+
+
+.montserrat-fields {
+  font-family: "Montserrat", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.shadows-into-light-regular {
+  font-family: "Shadows Into Light", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.letter {
+  display: inline-block;
+  opacity: 0;
+}
+[data-active="true"] .letter {
+  animation: letter-rise 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  animation-delay: calc(var(--i) * 40ms + 350ms); /* 350ms ≈ halfway through the 700ms flip */
+}
+@keyframes letter-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-active] .letter { opacity: 1; animation: none !important; }
+}

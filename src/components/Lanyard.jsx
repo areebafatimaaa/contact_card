@@ -10,7 +10,7 @@ const CLIP_PAD = 6 // extra svg room each side for the little side pins
 // ---- physics ----
 const SEGMENTS = 14
 const GRAVITY = 2200 // px/s^2
-const DAMPING = 0.992
+const DAMPING = 0.98
 const ITERATIONS = 24
 const STEP = 1 / 60
  
@@ -92,7 +92,7 @@ function drawStrap(ctx, ctrl, width, color, dir) {
   ctx.lineWidth = 1
   for (let k = 0; k < n; k++) {
     const k2 = Math.min(k + 1, n - 1)
-    ctx.strokeStyle = k % 2 ? "rgba(103, 40, 40, 0.81)" : "rgba(0,0,0,0.08)"
+    ctx.strokeStyle = k % 2 ? "rgba(79, 84, 142, 0.81)" : "rgba(0,0,0,0.08)"
     ctx.beginPath()
     ctx.moveTo(L[k].x, L[k].y)
     ctx.lineTo(R[k2].x, R[k2].y)
@@ -208,7 +208,7 @@ function Clip() {
   )
 }
 
-export default function Lanyard({ children, strapLength = 160, strapWidth = 31, strapColor = "#073d76" }) {
+export default function Lanyard({ children, strapLength = 170, strapWidth = 31, strapColor = "#073d76" }) {
   const stageRef = useRef(null)
   const canvasRef = useRef(null)
   const cardRef = useRef(null)
@@ -355,7 +355,7 @@ export default function Lanyard({ children, strapLength = 160, strapWidth = 31, 
 
       for (const p of pts) {
         if (!p.inv) continue
-        p.x = clamp(p.x, 6, W - 6)
+        // p.x = clamp(p.x, 6, W - 6)
         p.y = Math.min(p.y, H - 6)
       }
     }
