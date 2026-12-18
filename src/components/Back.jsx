@@ -24,12 +24,12 @@ export default function Back(){
               <a data-no-drag href="https://www.linkedin.com/in/areeba-fatimaaa" target="_blank" rel="noreferrer"
                 className="relative z-10 flex w-fit items-center gap-2 py-1 active:scale-95">
                 <IconArrowDiagonal/>
-                <span className="font-mono text-[0.81rem] leading-none text-[#00007E]">Linkedin</span>
+                <span className="font-mono text-[0.81rem] leading-none text-[#00007E]">LinkedIn</span>
               </a>
               <a data-no-drag href="https://github.com/areebafatimaaa" target="_blank" rel="noreferrer"
                 className="relative z-10 flex w-fit items-center gap-2 py-1 active:scale-95">
                 <IconArrowDiagonal/>
-                <span className="font-mono text-[0.81rem] leading-none text-[#00007E]">Github</span>
+                <span className="font-mono text-[0.81rem] leading-none text-[#00007E]">GitHub</span>
               </a>
             </div>
     </div>
