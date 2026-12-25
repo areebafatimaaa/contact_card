@@ -4,7 +4,7 @@ An interactive member card that hangs from a woven fabric lanyard. Grab the card
 
 Built with React, Tailwind CSS and a small hand-written physics engine. There are no animation or physics libraries.
 
-<!-- Add a screenshot or demo GIF here: ![Demo](docs/demo.gif) -->
+**[Live demo →](https://areebassocials.vercel.app/)**
 
 ## Features
 
