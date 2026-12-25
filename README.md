@@ -5,7 +5,7 @@ A digital contact card made for phones. Tap an NFC tag and it opens in the brows
 ## Live demo
 
 <!-- TODO: replace both copies of YOUR-DEMO-URL below with the deployed address -->
-**[YOUR-DEMO-URL][(https://areebassocials.vercel.app/)]**
+**[YOUR-DEMO-URL](https://areebassocials.vercel.app/)**
 
 It works on a computer too, but it's best on a phone.
 
